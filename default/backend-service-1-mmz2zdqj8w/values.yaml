@@ -1,0 +1,56 @@
+service:
+  port:
+    name: http
+    l4_protocol: TCP
+    port: 8080
+    targetPort: 8080
+  label: backend-service-1-mmz2zdqj8w
+  name: backend-service-1-mmz2zdqj8w
+  selector: backend-service-1-mmz2zdqj8w
+  type:
+  - ClusterIP
+  - NodePort
+namespace: -@namespace@-
+pvc:
+  name: pvc-backend-service-1-mmz2zdqj8w
+  storageClass: 
+  size: 5Gi
+  accessMode: ReadWriteOnce
+pathPrefix: -@pathPrefix@-
+deployment:
+  app:
+    name: backend-service-1-mmz2zdqj8w
+    type: springboot
+  replicas: -@replicas@-
+  update:
+    type: RollingUpdate
+  repo:
+    url: -@imageRepoName@-
+  image:
+    name: backend-service-1-mmz2zdqj8w
+    tag: latest
+    secret: -@repoSecret@-
+  container:
+    name: backend-service-1-mmz2zdqj8w
+    port: 8080
+  volume:
+    name: pvc-backend-service-1-mmz2zdqj8w
+  resource:
+    request:
+      memory: -@requestMemory@-
+      cpu: -@requestCpu@-
+    limits:
+      memory: -@limitsMemory@-
+      cpu: -@limitsCpu@-
+  backing: 
+  secret:
+    name: []
+  configmap:
+    name: []
+  hpa:
+    name: hpa-backend-service-1-mmz2zdqj8w
+    minReplicas: -@minReplicas@-
+    maxReplicas: -@maxReplicas@-
+    enabled: -@hpaEnabled@-
+    cpu: -@cpuAutoScale@-
+    memory: -@memAutoScale@-
